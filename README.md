@@ -75,7 +75,7 @@ Meu objetivo é desenvolver soluções bem estruturadas, compreender as decisõe
 
 **Período:** Março de 2026 a setembro de 2026.
 
-**Tecnologias:** Java 17, Spring Boot 3.4.5, Spring Cloud Config, OpenFeign, JPA/Hibernate, PostgreSQL, Docker Compose, Swagger/OpenAPI e Maven.
+**Tecnologias:** Java 17, Spring Boot 3.3.4, Spring Cloud Config, OpenFeign, JPA/Hibernate, PostgreSQL, Docker Compose, Swagger/OpenAPI e Maven.
 
 Ecossistema de vendas desenvolvido com arquitetura de microsserviços, aplicando separação de responsabilidades, comunicação entre APIs e regras de negócio para gerenciamento de clientes, produtos, vendas e estoque.
 
@@ -90,6 +90,7 @@ Ecossistema de vendas desenvolvido com arquitetura de microsserviços, aplicando
 - Tratamento de falhas com compensação manual de operações.
 - Orquestração dos serviços utilizando Docker Compose.
 - Documentação das APIs com Swagger/OpenAPI.
+- Build Docker multi-stage com um Dockerfile parametrizado para todos os serviços.
 - Testes automatizados utilizando H2.
 
 **Competências desenvolvidas:** Integração entre sistemas, arquitetura distribuída, consistência de dados, tratamento de falhas e organização de responsabilidades.
@@ -98,7 +99,7 @@ Ecossistema de vendas desenvolvido com arquitetura de microsserviços, aplicando
 
 ### 2. [EPI Warehouse | Sistema de Gerenciamento de EPIs](https://github.com/Renaneliziario/epi-warehouse-microservices)
 
-**Tecnologias:** Java 17, Spring Boot, Spring Security, JWT, PostgreSQL, H2, Flyway, Docker Compose, React 19 e TypeScript.
+**Tecnologias:** Java 17, Spring Boot, Spring Cloud Config, Spring Security, JWT, PostgreSQL, H2, Flyway, Actuator, Prometheus, Docker Compose, React 19 e TypeScript.
 
 Sistema para gerenciamento de Equipamentos de Proteção Individual, desenvolvido a partir de necessidades observadas em processos industriais.
 
@@ -106,12 +107,13 @@ A solução contempla serviços de backend para gerenciamento de colaboradores, 
 
 **Principais implementações:**
 
-- Serviços para gerenciamento de funcionários, categorias de EPIs, retiradas e operações.
+- Quatro microsserviços (funcionários, categorias de EPIs, retiradas e operações) e um Config Server.
 - Implementação de regras de negócio e validações de dados.
 - Comunicação entre serviços utilizando RestClient.
-- Autenticação JWT e proteção de endpoints com Spring Security.
-- Persistência com PostgreSQL e H2.
-- Versionamento do banco de dados utilizando Flyway.
+- Autenticação JWT e proteção de endpoints com Spring Security em todos os serviços.
+- PostgreSQL com versionamento via Flyway no serviço de operações e H2 nos demais.
+- Métricas com Spring Boot Actuator e Prometheus.
+- Testes com JUnit 5, Mockito e MockMvc.
 - Orquestração dos serviços com Docker Compose.
 - Integração contínua utilizando GitHub Actions.
 - Interface web desenvolvida com React e TypeScript.
@@ -130,7 +132,7 @@ Projeto voltado ao desenvolvimento de uma camada de persistência para um sistem
 
 - Implementação de Generic DAO utilizando Java Generics.
 - Mapeamento de entidades e relacionamentos com JPA/Hibernate.
-- Consultas utilizando Criteria API e JOIN FETCH.
+- Consultas com Criteria API e fetch join para evitar o problema N+1.
 - Separação de responsabilidades em camadas.
 - Operações de persistência e manipulação de entidades.
 
@@ -149,17 +151,16 @@ Projeto desenvolvido para compreender os mecanismos de persistência de dados em
 - Conexão com PostgreSQL utilizando JDBC.
 - Implementação de operações CRUD com SQL.
 - Consultas parametrizadas utilizando PreparedStatement.
-- Gerenciamento manual de transações.
-- Desenvolvimento experimental de um mini-ORM utilizando Reflection API.
+- Desenvolvimento experimental de um mini-ORM com annotations customizadas e Reflection API.
 - Separação entre regras de negócio e acesso aos dados.
 
-**Competências desenvolvidas:** SQL, JDBC, gerenciamento de transações e compreensão dos mecanismos de persistência utilizados por frameworks ORM.
+**Competências desenvolvidas:** SQL, JDBC, Reflection API e compreensão dos mecanismos de persistência utilizados por frameworks ORM.
 
 **[Acessar repositório](https://github.com/Renaneliziario/SalesSystem-JDBC)**
 
 ### 5. [QualityGuard-UnitTests | Testes Automatizados](https://github.com/Renaneliziario/QualityGuard-UnitTests)
 
-**Tecnologias:** Java, JUnit, Mockito e Maven.
+**Tecnologias:** Java e JUnit.
 
 Projeto voltado à prática de testes automatizados, com foco na validação de regras de negócio, isolamento de dependências e identificação de falhas em operações de um sistema de vendas.
 
@@ -167,9 +168,9 @@ Projeto voltado à prática de testes automatizados, com foco na validação de 
 
 - Testes de operações de cadastro e consulta.
 - Validação de cálculos e regras de negócio.
-- Simulação de dependências utilizando mocks.
+- Isolamento de dependências com mocks implementados manualmente.
 - Verificação de cenários esperados e situações de erro.
-- Organização de testes para facilitar a manutenção do código.
+- Organização dos testes em suíte para facilitar a manutenção do código.
 
 **Competências desenvolvidas:** Testes unitários, isolamento de dependências, validação de comportamentos e prevenção de regressões.
 
@@ -207,7 +208,7 @@ Participação como desenvolvedor Front-End no Hackathon SouJunior, contribuindo
 
 ### [Desafio Programador Duxus](https://github.com/Renaneliziario/desafio-programador-duxus)
 
-Aplicação desenvolvida com Java, Spring Boot, PostgreSQL e Thymeleaf, explorando lógica de programação, processamento de dados, persistência, organização em camadas e testes automatizados.
+Aplicação desenvolvida com Java, Spring Boot, PostgreSQL, H2 e Thymeleaf, usando Records e Stream API, explorando lógica de programação, processamento de dados, persistência, organização em camadas e testes automatizados.
 
 ---
 
@@ -218,7 +219,7 @@ Minha trajetória de aprendizado foi estruturada para consolidar os fundamentos 
 | Área de conhecimento | Aplicação prática |
 |---|---|
 | Java e Programação Orientada a Objetos | Projetos fundamentais |
-| SQL, JDBC e transações | SalesSystem-JDBC |
+| SQL e JDBC | SalesSystem-JDBC |
 | JPA, Hibernate e relacionamentos | SalesPersistence-JPA |
 | Testes automatizados | QualityGuard-UnitTests |
 | APIs REST e microsserviços | Sales Microservices |
